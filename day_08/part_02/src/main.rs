@@ -28,14 +28,6 @@ fn calculate_password(requirements: PasswordRequirements) -> String {
 
     let buffer_step_end_pos = required_steps + (required_steps - 1);
     let password_source_buffer = generate_buffer(&requirements, buffer_step_end_pos - 1);
-    println!(
-        "Buffer: {:?}",
-        password_source_buffer
-            .clone()
-            .into_iter()
-            .collect::<String>()
-    );
-
     let pwd_start_idx = requirements.start_pos - 1;
     let final_step_start_idx = step_end_idx - required_steps;
     let password_step_offset = get_offset(
